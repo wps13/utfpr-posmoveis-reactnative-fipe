@@ -13,7 +13,7 @@ export default function Index() {
   const goNext = (codigo: string) => {
     router.push({
       pathname: '/modelos',
-      params: { codigoModelo: codigo }
+      params: { codigoMarca: codigo }
     })
   }
 

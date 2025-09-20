@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Text } from 'react-native';
 import useSWR from 'swr';
 
@@ -10,13 +10,16 @@ import fetcher from '@/services/fetcher';
 export default function ModelosScreen() {
 
 
-    const { codigoModelo } = useLocalSearchParams()
+    const { codigoMarca } = useLocalSearchParams()
 
 
     const goNext = (codigo: string) => {
-
+        router.push({
+            pathname: '/anos',
+            params: { codigoModelo: codigo, codigoMarca: codigoMarca }
+        })
     }
-    const { data, error, isLoading, mutate } = useSWR<{ modelos: Modelo[] }>(`/carros/marcas/${codigoModelo}/modelos`, fetcher)
+    const { data, error, isLoading, mutate } = useSWR<{ modelos: Modelo[] }>(`/carros/marcas/${codigoMarca}/modelos`, fetcher)
 
     if (error) {
         return <Text>Erro ao buscar dados, tente novamente</Text>
