@@ -1,6 +1,6 @@
 import { FlashList } from "@shopify/flash-list";
 import { useEffect, useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { RefreshControl, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 import { FipeItem } from "@/models";
 import { styles } from "@/styles";
@@ -8,11 +8,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 interface IFipeScreen {
     data?: FipeItem[]
+    isLoading: boolean
+    update: () => void
+    goNext: (codigo: string) => void
 }
 
-export default function FipeScreen({ data }: IFipeScreen) {
+export default function FipeScreen({ data, isLoading, update, goNext }: IFipeScreen) {
     const [searchTerm, setSearchTerm] = useState('')
-    const [filteredData, setFilteredData] = useState(data)
+    const [filteredData, setFilteredData] = useState<FipeItem[]>([])
 
     useEffect(() => {
         if (!data) return
@@ -22,14 +25,17 @@ export default function FipeScreen({ data }: IFipeScreen) {
         });
 
         setFilteredData(result)
-    }, [searchTerm])
+    }, [searchTerm, data])
 
     const renderItem = ({ item }: { item: FipeItem }) => {
         return (
-            <TouchableOpacity style={styles.item}>
+            <TouchableOpacity
+                style={styles.item}
+                onPress={() => goNext(item.codigo)}
+            >
                 <Text style={styles.item_text}>{item.nome}</Text>
                 <Ionicons name="chevron-forward" size={18} color="gray" />
-            </TouchableOpacity>
+            </TouchableOpacity >
         )
     }
 
@@ -44,9 +50,13 @@ export default function FipeScreen({ data }: IFipeScreen) {
                 style={styles.input}
                 placeholder="Buscar..."
                 placeholderTextColor="#666" />
-            <FlashList data={filteredData} renderItem={renderItem} style={styles.list} />
+            <FlashList
+                data={filteredData}
+                renderItem={renderItem}
+                style={styles.list}
+                refreshControl={<RefreshControl
+                    refreshing={isLoading}
+                    onRefresh={update} />} />
         </View>
     );
-
-
 }

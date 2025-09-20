@@ -4,3 +4,5 @@ export interface FipeItem {
 }
 
 export interface Marca extends FipeItem { }
+
+export interface Modelo extends FipeItem { }
