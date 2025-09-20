@@ -4,5 +4,9 @@ export default function RootLayout() {
   return <Stack>
     <Stack.Screen name="index" options={{ title: "Tabela FIPE" }}>
     </Stack.Screen>
+    <Stack.Screen name="modelos" options={{ title: "Modelos" }}>
+    </Stack.Screen>
+    <Stack.Screen name="anos" options={{ title: "Anos" }}>
+    </Stack.Screen>
   </Stack>;
 }
