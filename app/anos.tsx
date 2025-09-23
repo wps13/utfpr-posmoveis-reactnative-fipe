@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Text } from 'react-native';
 import useSWR from 'swr';
 
@@ -14,6 +14,10 @@ export default function AnosScreen() {
 
 
     const goNext = (codigo: string) => {
+        router.push({
+            pathname: '/veiculo',
+            params: { codigoModelo, codigoMarca, codigoAno: codigo }
+        })
     }
 
     const { data, error, isLoading, mutate } = useSWR<Ano[]>(`/carros/marcas/${codigoMarca}/modelos/${codigoModelo}/anos`, fetcher)

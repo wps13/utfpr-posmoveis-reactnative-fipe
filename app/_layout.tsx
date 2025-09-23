@@ -8,5 +8,7 @@ export default function RootLayout() {
     </Stack.Screen>
     <Stack.Screen name="anos" options={{ title: "Anos" }}>
     </Stack.Screen>
+    <Stack.Screen name="veiculo" options={{ title: "Detalhes" }}>
+    </Stack.Screen>
   </Stack>;
 }
