@@ -8,7 +8,9 @@ import fetcher from '@/services/fetcher';
 
 export default function Index() {
 
-  const { data, error, isLoading, mutate } = useSWR<Marca[]>('/carros/marcas', fetcher)
+  const { data, error, isLoading, mutate } = useSWR<Marca[]>('/carros/marcas', fetcher, {
+    dedupingInterval: 24 * 60 * 60 * 1000
+  })
 
   const goNext = (codigo: string) => {
     router.push({
